@@ -9,30 +9,27 @@ st.set_page_config(page_title="Insurance Premium Predictor", page_icon="🏥", l
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000").rstrip("/") + "/predict"
 
 st.title("🏥 Insurance Premium Category Predictor")
-st.write("Enter the user details below to predict their insurance premium category.")
+st.write("Enter fictional details below to predict their insurance premium category.")
 st.divider()
 
 # 2. Form Layout
 with st.form("prediction_form"):
-    col1, col2, col3 = st.columns(3)
+    col1, col2 = st.columns(2)
     
     with col1:
         age = st.number_input("Age", min_value=18, max_value=100, value=30)
         bmi = st.number_input("BMI", min_value=10.0, max_value=60.0, value=25.0)
     with col2:
-        sex = st.selectbox("Gender", ["male", "female"])
         children = st.number_input("Number of Children", min_value=0, max_value=10, value=0)
-    with col3:
         smoker = st.selectbox("Are you a smoker?", ["no", "yes"])
-        region = st.selectbox("Region", ["southwest", "southeast", "northwest", "northeast"])
     
     submit_button = st.form_submit_button(label="Predict Premium Category")
 
 # 3. Result Logic
 if submit_button:
     payload = {
-        "age": age, "sex": sex, "bmi": bmi, 
-        "children": children, "smoker": smoker, "region": region
+        "age": age, "bmi": bmi,
+        "children": children, "smoker": smoker
     }
     
     try:

@@ -4,7 +4,7 @@ A Streamlit form sends a profile to a FastAPI service that classifies insurance 
 
 ## How it works
 
-- Pydantic validates age, sex, BMI, number of children, smoking status, and region.
+- Pydantic validates age, BMI, number of children, and smoking status.
 - The API prepares features with pandas and calls a scikit-learn classifier.
 - GET /health reports model availability and version. POST /predict accepts a JSON profile.
 
@@ -12,7 +12,7 @@ This is a classification demo. It does not calculate a price or provide an insur
 
 ## Before you start
 
-Use Python 3.10 (the Docker image version) or Docker with Compose. Both workflows require a trusted model at `backend/models/real_insurance_model.pkl` **before** startup or image build. The serialized model stays local and is excluded from Git. There is no training workflow in this checkout. Never load an untrusted pickle.
+Use Python 3.10 (the Docker image version) or Docker with Compose. Both workflows require a trusted model at `backend/models/real_insurance_model.pkl` before starting the API or running Compose. The serialized model stays local and is excluded from Git. There is no training workflow in this checkout. Pickle files can execute code during loading. Verify the source and checksum against a trusted record before use. Training data and model provenance are not supplied. Compose mounts the local file read-only at runtime. The Docker build excludes it.
 
 ## Project structure
 
@@ -38,7 +38,7 @@ In another terminal, install and start the frontend:
 
 ```powershell
 pip install -r frontend/requirements.txt
-streamlit run frontend/app.py
+streamlit run frontend/app.py --server.address 127.0.0.1
 ```
 
 Open the local UI at `http://localhost:8501`. The frontend connects to `http://127.0.0.1:8000` by default. Set `API_URL` to the backend base URL to use another address.
@@ -59,7 +59,7 @@ After startup, run these commands in PowerShell with a fictional profile.
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/health
-$sample = @{ age=35; sex='female'; bmi=24.5; children=1; smoker='no'; region='northwest' }
+$sample = @{ age=35; bmi=24.5; children=1; smoker='no' }
 Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType 'application/json' -Body ($sample | ConvertTo-Json)
 ```
 

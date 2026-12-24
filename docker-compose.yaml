@@ -4,7 +4,14 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - type: bind
+        source: ./backend/models/real_insurance_model.pkl
+        target: /app/backend/models/real_insurance_model.pkl
+        read_only: true
+        bind:
+          create_host_path: false
 
   frontend:
     build:
@@ -13,6 +20,6 @@ services:
     environment:
       API_URL: http://backend:8000
     ports:
-        - "8502:8501"
+        - "127.0.0.1:8502:8501"
     depends_on:
       - backend

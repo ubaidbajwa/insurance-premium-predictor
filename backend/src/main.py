@@ -40,12 +40,11 @@ def predict_premium(data: UserInput):
             "class_probabilities": probabilities
         }
         
-    except Exception as e:
+    except Exception:
         return JSONResponse(
             status_code=500,
             content={
                 "status": "error",
-                "message": "An error occurred during prediction.",
-                "details": str(e)
+                "message": "An error occurred during prediction."
             }
         )
